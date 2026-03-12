@@ -14,73 +14,79 @@ export default function MapPage() {
   ];
 
   return (
-    <div className="flex flex-col h-full space-y-6 relative">
-      
-      {/* Internal Map Tabs */}
-      <div className="flex gap-4 border-b border-gray-700 pb-4 z-10">
-        <button 
-          onClick={() => setActiveTab('highways')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all font-medium ${
-            activeTab === 'highways' ? 'bg-blue-600/20 text-blue-400 border border-blue-500/50' : 'text-gray-400 hover:text-white hover:bg-gray-800'
-          }`}
-        >
-          <Navigation size={18} /> Highways
-        </button>
-        <button 
-          onClick={() => setActiveTab('cities')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all font-medium ${
-            activeTab === 'cities' ? 'bg-blue-600/20 text-blue-400 border border-blue-500/50' : 'text-gray-400 hover:text-white hover:bg-gray-800'
-          }`}
-        >
-          <MapIcon size={18} /> Cities
-        </button>
-        <button 
-          onClick={() => setActiveTab('risk_zones')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all font-medium ${
-            activeTab === 'risk_zones' ? 'bg-red-600/20 text-red-400 border border-red-500/50' : 'text-gray-400 hover:text-white hover:bg-gray-800'
-          }`}
-        >
-          <ShieldAlert size={18} /> Risk Zones
-        </button>
+    <div className="flex flex-col h-full space-y-8 relative z-10 w-full text-gray-100">
+
+      {/* Top Header & Internal Tabs */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border-b border-white/10 pb-6 mb-2">
+        <h2 className="text-3xl font-black text-white tracking-[0.1em] uppercase drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">Geospatial Map</h2>
+
+        <div className="flex gap-4">
+          <button
+            onClick={() => setActiveTab('highways')}
+            className={`flex items-center gap-3 px-6 py-3 rounded-lg transition-all font-bold uppercase tracking-widest text-xs shadow-sm ${activeTab === 'highways'
+                ? 'bg-blue-900/40 text-cyan-400 border border-cyan-400/50 shadow-[0_0_15px_rgba(34,211,238,0.3)]'
+                : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-transparent'
+              }`}
+          >
+            <Navigation size={18} className={activeTab === 'highways' ? 'drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]' : ''} /> Highways
+          </button>
+          <button
+            onClick={() => setActiveTab('cities')}
+            className={`flex items-center gap-3 px-6 py-3 rounded-lg transition-all font-bold uppercase tracking-widest text-xs shadow-sm ${activeTab === 'cities'
+                ? 'bg-blue-900/40 text-cyan-400 border border-cyan-400/50 shadow-[0_0_15px_rgba(34,211,238,0.3)]'
+                : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-transparent'
+              }`}
+          >
+            <MapIcon size={18} className={activeTab === 'cities' ? 'drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]' : ''} /> Cities
+          </button>
+          <button
+            onClick={() => setActiveTab('risk_zones')}
+            className={`flex items-center gap-3 px-6 py-3 rounded-lg transition-all font-bold uppercase tracking-widest text-xs shadow-sm ${activeTab === 'risk_zones'
+                ? 'bg-red-900/40 text-red-400 border border-red-500/50 shadow-[0_0_15px_rgba(239,68,68,0.3)]'
+                : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-transparent'
+              }`}
+          >
+            <ShieldAlert size={18} className={activeTab === 'risk_zones' ? 'drop-shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-pulse' : ''} /> Risk Zones
+          </button>
+        </div>
       </div>
 
       {/* Map Container Area */}
-      <div className="flex-1 bg-gray-900 rounded-xl border border-gray-700 overflow-hidden relative shadow-2xl">
-        
-        {/* Placeholder Map Background (Later replaced by Mapbox/Leaflet) */}
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900 via-gray-900 to-black">
-           {/* Fake Grid lines to look like a technical map */}
-           <div className="w-full h-full" style={{ backgroundImage: 'linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
+      <div className="flex-1 hackathon-glass rounded-3xl border border-white/5 overflow-hidden relative shadow-[inset_0_0_30px_rgba(0,0,0,0.5)]">
+
+        {/* Placeholder Dark Map Background */}
+        <div className="absolute inset-0 bg-black/80">
+          {/* Fake Neon Grid lines to look like a technical cyber map */}
+          <div className="w-full h-full opacity-20" style={{ backgroundImage: 'linear-gradient(#22d3ee 1px, transparent 1px), linear-gradient(90deg, #22d3ee 1px, transparent 1px)', backgroundSize: '60px 60px' }}></div>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_0%,_#000_100%)] opacity-80 pointer-events-none"></div>
         </div>
 
         {/* Floating Controls Overlay */}
-        <div className="absolute top-4 right-4 bg-gray-800/80 backdrop-blur-md p-3 rounded-lg border border-gray-700 space-y-2 z-10">
-          <div className="text-xs font-bold text-gray-400 mb-2 uppercase">Layer Legend</div>
-          <div className="flex items-center gap-2 text-sm text-gray-300"><div className="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)]"></div> Critical Risk</div>
-          <div className="flex items-center gap-2 text-sm text-gray-300"><div className="w-3 h-3 rounded-full bg-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.8)]"></div> Moderate Risk</div>
-          <div className="flex items-center gap-2 text-sm text-gray-300"><div className="w-3 h-3 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]"></div> Monitored/Repaired</div>
+        <div className="absolute top-6 right-6 bg-black/60 backdrop-blur-xl p-5 rounded-2xl border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.5)] space-y-4 z-10 w-56">
+          <div className="text-[10px] font-black text-gray-400 mb-2 uppercase tracking-[0.2em] border-b border-white/10 pb-2">Layer Legend</div>
+          <div className="flex items-center gap-4 text-xs tracking-wider text-white font-bold"><div className="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_15px_rgba(239,68,68,0.8)] animate-pulse"></div> Critical Risk</div>
+          <div className="flex items-center gap-4 text-xs tracking-wider text-white font-bold"><div className="w-3 h-3 rounded-full bg-orange-500 shadow-[0_0_15px_rgba(249,115,22,0.8)]"></div> Moderate Risk</div>
+          <div className="flex items-center gap-4 text-xs tracking-wider text-white font-bold"><div className="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.8)]"></div> Monitored/Repaired</div>
         </div>
 
         {/* Render Mock Markers */}
         {mockMarkers.map((marker) => (
-          <div 
+          <div
             key={marker.id}
             className="absolute cursor-pointer transform -translate-x-1/2 -translate-y-1/2 group z-10"
             style={{ top: marker.top, left: marker.left }}
             onClick={() => setSelectedPothole(marker)}
           >
             {/* The pulsing ring */}
-            <div className={`absolute inset-0 rounded-full animate-ping opacity-75 ${
-              marker.severity === 'high' ? 'bg-red-500' : marker.severity === 'medium' ? 'bg-yellow-500' : 'bg-blue-500'
-            }`}></div>
-            
+            <div className={`absolute inset-0 rounded-full animate-ping opacity-60 ${marker.severity === 'high' ? 'bg-red-500' : marker.severity === 'medium' ? 'bg-orange-500' : 'bg-cyan-400'
+              }`}></div>
+
             {/* The actual dot */}
-            <div className={`relative w-4 h-4 rounded-full border-2 border-gray-900 ${
-              marker.severity === 'high' ? 'bg-red-500' : marker.severity === 'medium' ? 'bg-yellow-500' : 'bg-blue-500'
-            }`}></div>
-            
+            <div className={`relative w-6 h-6 rounded-full border-[3px] border-white shadow-[0_0_15px_rgba(0,0,0,0.5)] ${marker.severity === 'high' ? 'bg-red-500 shadow-[0_0_10px_rgba(239,68,68,1)]' : marker.severity === 'medium' ? 'bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,1)]' : 'bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,1)]'
+              }`}></div>
+
             {/* Hover Tooltip */}
-            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max bg-gray-800 text-xs text-white px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-max bg-black/90 border border-white/10 text-[10px] font-mono tracking-widest text-cyan-400 px-3 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-[0_0_15px_rgba(34,211,238,0.3)]">
               {marker.id}
             </div>
           </div>
@@ -88,41 +94,40 @@ export default function MapPage() {
 
         {/* Popup Detail Card (Shows when a marker is clicked) */}
         {selectedPothole && (
-          <div className="absolute bottom-6 left-6 w-80 bg-gray-900/90 backdrop-blur-lg border border-gray-600 rounded-xl p-5 shadow-2xl z-20 animate-[fadeIn_0.2s_ease-out]">
-            <div className="flex justify-between items-start mb-4">
+          <div className="absolute bottom-8 left-8 w-80 bg-black/80 backdrop-blur-3xl border border-white/10 rounded-3xl p-6 shadow-[0_20px_50px_rgba(0,0,0,0.8)] z-20 animate-[fadeIn_0.2s_ease-out]">
+            <div className="flex justify-between items-start mb-5 border-b border-white/10 pb-4">
               <div>
-                <span className="text-xs font-mono text-blue-400 bg-blue-900/30 px-2 py-1 rounded">ID: {selectedPothole.id}</span>
+                <span className="text-[10px] uppercase font-mono tracking-widest font-black text-cyan-400 bg-cyan-900/40 border border-cyan-500/50 px-3 py-1.5 rounded-lg shadow-[0_0_10px_rgba(34,211,238,0.2)]">ID: {selectedPothole.id}</span>
               </div>
-              <button onClick={() => setSelectedPothole(null)} className="text-gray-400 hover:text-white">
+              <button onClick={() => setSelectedPothole(null)} className="text-gray-400 hover:text-white transition-colors hover:bg-white/10 p-1.5 rounded-full">
                 <X size={18} />
               </button>
             </div>
-            
-            <h3 className="font-bold text-lg text-white mb-1 flex items-center gap-2">
-              <MapPin size={16} className="text-gray-400" />
+
+            <h3 className="font-bold text-lg text-white mb-6 leading-snug flex items-start gap-3 drop-shadow-md">
+              <MapPin size={24} className="text-cyan-400 shrink-0 mt-0.5" />
               {selectedPothole.location}
             </h3>
-            
-            <div className="grid grid-cols-2 gap-4 my-4">
-              <div className="bg-gray-800 p-2 rounded border border-gray-700">
-                <p className="text-xs text-gray-500 uppercase">Severity</p>
-                <p className={`font-bold capitalize ${
-                  selectedPothole.severity === 'high' ? 'text-red-400' : selectedPothole.severity === 'medium' ? 'text-yellow-400' : 'text-blue-400'
-                }`}>{selectedPothole.severity}</p>
+
+            <div className="grid grid-cols-2 gap-4 my-6">
+              <div className="bg-white/5 p-4 rounded-xl border border-white/5 shadow-inner">
+                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Severity</p>
+                <p className={`font-black uppercase tracking-wider text-sm ${selectedPothole.severity === 'high' ? 'text-red-400 drop-shadow-[0_0_8px_rgba(239,68,68,0.8)]' : selectedPothole.severity === 'medium' ? 'text-orange-400 drop-shadow-[0_0_8px_rgba(249,115,22,0.8)]' : 'text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]'
+                  }`}>{selectedPothole.severity}</p>
               </div>
-              <div className="bg-gray-800 p-2 rounded border border-gray-700">
-                <p className="text-xs text-gray-500 uppercase">Risk Score</p>
-                <p className="font-bold text-white">{selectedPothole.riskScore}/100</p>
+              <div className="bg-white/5 p-4 rounded-xl border border-white/5 shadow-inner">
+                <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Risk Score</p>
+                <p className="font-black text-white text-lg drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">{selectedPothole.riskScore}<span className="text-sm font-bold text-gray-500">/100</span></p>
               </div>
             </div>
 
-            <div className="mb-4">
-              <p className="text-xs text-gray-500 uppercase mb-1">Current Status</p>
-              <p className="text-sm text-gray-300">{selectedPothole.status}</p>
+            <div className="mb-6 bg-white/5 p-4 rounded-xl border border-white/5">
+              <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Current Status</p>
+              <p className="text-sm font-bold text-white uppercase tracking-wider">{selectedPothole.status}</p>
             </div>
 
-            <button className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-2 rounded transition-colors text-sm">
-              View Full Report & Image
+            <button className="w-full bg-blue-600/80 hover:bg-blue-600 border border-blue-400/50 shadow-[0_0_15px_rgba(59,130,246,0.4)] text-white font-bold tracking-widest uppercase text-xs py-3.5 rounded-xl transition-all hover:shadow-[0_0_25px_rgba(34,211,238,0.6)]">
+              View Intel Report
             </button>
           </div>
         )}

@@ -2,7 +2,6 @@ import React from 'react';
 import { TrendingUp, Activity, AlertTriangle, CheckCircle, Clock, Map } from 'lucide-react';
 
 export default function AnalyticsPage() {
-  // Mock data for the "Potholes per Highway" bar chart
   const highwayData = [
     { name: 'NH-30', count: 142, percentage: '85%' },
     { name: 'NH-53', count: 98, percentage: '60%' },
@@ -12,126 +11,98 @@ export default function AnalyticsPage() {
   ];
 
   return (
-    <div className="flex flex-col h-full space-y-6 overflow-y-auto pb-8">
-      
+    <div className="flex flex-col h-full space-y-8 overflow-y-auto pb-8 relative z-10 w-full text-gray-100">
+
       {/* Top Header & Core Metrics */}
       <div>
-        <h2 className="text-2xl font-bold text-white mb-4">System Analytics</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <h2 className="text-3xl font-black text-white mb-8 tracking-[0.1em] uppercase drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">System Analytics</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
           {/* Card 1: Road Health Index */}
-          <div className="bg-gray-800 border border-gray-700 p-5 rounded-xl shadow-lg relative overflow-hidden group">
-            <div className="absolute -right-6 -top-6 text-blue-500/10 group-hover:text-blue-500/20 transition-colors"><Activity size={100} /></div>
-            <p className="text-gray-400 text-sm font-medium mb-1">Road Health Index</p>
-            <p className="text-3xl font-bold text-white">68<span className="text-sm text-gray-500 font-normal">/100</span></p>
-            <p className="text-xs text-red-400 mt-2 flex items-center gap-1"><TrendingUp size={12} className="rotate-180"/> -2.4% this month</p>
+          <div className="hackathon-glass p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(59,130,246,0.3)] border border-white/5">
+            <div className="absolute -right-6 -top-6 text-blue-500/10 group-hover:text-blue-500/20 transition-colors duration-500"><Activity size={120} /></div>
+            <p className="text-gray-400 text-xs font-bold uppercase tracking-[0.2em] mb-3">Road Health Index</p>
+            <p className="text-5xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">68<span className="text-xl text-gray-500 font-bold">/100</span></p>
+            <p className="text-xs text-red-400 mt-4 flex items-center gap-2 font-bold uppercase tracking-wider"><TrendingUp size={16} className="rotate-180 drop-shadow-[0_0_5px_rgba(248,113,113,0.8)]" /> -2.4% this month</p>
           </div>
 
           {/* Card 2: Detection Stats */}
-          <div className="bg-gray-800 border border-gray-700 p-5 rounded-xl shadow-lg relative overflow-hidden group">
-            <div className="absolute -right-6 -top-6 text-red-500/10 group-hover:text-red-500/20 transition-colors"><AlertTriangle size={100} /></div>
-            <p className="text-gray-400 text-sm font-medium mb-1">Total Detections</p>
-            <p className="text-3xl font-bold text-white">1,248</p>
-            <p className="text-xs text-red-400 mt-2 flex items-center gap-1"><TrendingUp size={12} /> +14% this week</p>
+          <div className="hackathon-glass p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(239,68,68,0.3)] border border-white/5">
+            <div className="absolute -right-6 -top-6 text-red-500/10 group-hover:text-red-500/20 transition-colors duration-500"><AlertTriangle size={120} /></div>
+            <p className="text-gray-400 text-xs font-bold uppercase tracking-[0.2em] mb-3">Total Detections</p>
+            <p className="text-5xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">1,248</p>
+            <p className="text-xs text-red-400 mt-4 flex items-center gap-2 font-bold uppercase tracking-wider"><TrendingUp size={16} className="drop-shadow-[0_0_5px_rgba(248,113,113,0.8)]" /> +14% this week</p>
           </div>
 
           {/* Card 3: Repair Rate */}
-          <div className="bg-gray-800 border border-gray-700 p-5 rounded-xl shadow-lg relative overflow-hidden group">
-            <div className="absolute -right-6 -top-6 text-green-500/10 group-hover:text-green-500/20 transition-colors"><CheckCircle size={100} /></div>
-            <p className="text-gray-400 text-sm font-medium mb-1">Overall Repair Rate</p>
-            <p className="text-3xl font-bold text-white">42<span className="text-sm text-gray-500 font-normal">%</span></p>
-            <div className="w-full bg-gray-700 rounded-full h-1.5 mt-3">
-              <div className="bg-green-500 h-1.5 rounded-full" style={{ width: '42%' }}></div>
+          <div className="hackathon-glass p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(16,185,129,0.3)] border border-white/5">
+            <div className="absolute -right-6 -top-6 text-emerald-500/10 group-hover:text-emerald-500/20 transition-colors duration-500"><CheckCircle size={120} /></div>
+            <p className="text-gray-400 text-xs font-bold uppercase tracking-[0.2em] mb-3">Overall Repair Rate</p>
+            <p className="text-5xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">42<span className="text-xl text-gray-500 font-bold">%</span></p>
+            <div className="w-full bg-white/10 rounded-full h-2 mt-5 overflow-hidden shadow-inner">
+              <div className="bg-emerald-400 h-2 rounded-full shadow-[0_0_10px_rgba(52,211,153,0.8)]" style={{ width: '42%' }}></div>
             </div>
           </div>
 
           {/* Card 4: Avg Resolution Time */}
-          <div className="bg-gray-800 border border-gray-700 p-5 rounded-xl shadow-lg relative overflow-hidden group">
-            <div className="absolute -right-6 -top-6 text-yellow-500/10 group-hover:text-yellow-500/20 transition-colors"><Clock size={100} /></div>
-            <p className="text-gray-400 text-sm font-medium mb-1">Avg Resolution Time</p>
-            <p className="text-3xl font-bold text-white">14.2<span className="text-sm text-gray-500 font-normal"> Days</span></p>
-            <p className="text-xs text-green-400 mt-2 flex items-center gap-1"><TrendingUp size={12} className="rotate-180" /> -1.5 days improvement</p>
+          <div className="hackathon-glass p-6 rounded-2xl relative overflow-hidden group transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(245,158,11,0.3)] border border-white/5">
+            <div className="absolute -right-6 -top-6 text-amber-500/10 group-hover:text-amber-500/20 transition-colors duration-500"><Clock size={120} /></div>
+            <p className="text-gray-400 text-xs font-bold uppercase tracking-[0.2em] mb-3">Avg Resolution Time</p>
+            <p className="text-5xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">14<span className="text-xl text-gray-500 font-bold">.2d</span></p>
+            <p className="text-xs text-emerald-400 mt-4 flex items-center gap-2 font-bold uppercase tracking-wider"><TrendingUp size={16} className="rotate-180 drop-shadow-[0_0_5px_rgba(52,211,153,0.8)]" /> -1.5d improvement</p>
           </div>
         </div>
       </div>
 
       {/* Middle Section: Heatmap & Bar Chart */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
-        {/* Pothole Density Heatmap (Placeholder) */}
-        <div className="lg:col-span-2 bg-gray-800 border border-gray-700 rounded-xl shadow-lg p-5 flex flex-col">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="font-bold text-gray-300 flex items-center gap-2"><Map size={18} className="text-blue-400"/> Pothole Density Heatmap</h3>
-            <button className="text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded text-gray-300 transition-colors">Export</button>
+
+        {/* Pothole Density Heatmap */}
+        <div className="lg:col-span-2 hackathon-glass rounded-3xl p-8 border border-white/5 flex flex-col shadow-[inset_0_0_20px_rgba(0,0,0,0.5)]">
+          <div className="flex justify-between items-center mb-6">
+            <h3 className="font-black text-white text-lg uppercase tracking-widest flex items-center gap-3 drop-shadow-md">
+              <Map size={24} className="text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" /> Pothole Density Heatmap
+            </h3>
+            <button className="text-xs font-bold uppercase tracking-widest bg-white/5 hover:bg-white/10 border border-white/10 px-6 py-2 rounded-lg text-cyan-400 transition-all hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] hover:text-cyan-300">Export</button>
           </div>
-          <div className="flex-1 bg-gray-900 rounded-lg border border-gray-700 relative overflow-hidden flex items-center justify-center min-h-[300px]">
-            {/* Fake Heatmap Visual */}
-            <div className="absolute inset-0 opacity-40 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900 via-gray-900 to-black"></div>
-            <div className="absolute top-1/4 left-1/3 w-32 h-32 bg-red-500 rounded-full mix-blend-screen filter blur-[50px] opacity-60"></div>
-            <div className="absolute top-1/2 left-1/2 w-48 h-48 bg-yellow-500 rounded-full mix-blend-screen filter blur-[60px] opacity-40"></div>
-            <div className="absolute bottom-1/4 right-1/4 w-24 h-24 bg-red-600 rounded-full mix-blend-screen filter blur-[40px] opacity-70"></div>
-            
-            <p className="z-10 text-gray-500 font-mono text-sm border border-gray-700 bg-gray-900/80 px-4 py-2 rounded">GEOSPATIAL_HEATMAP_RENDER_READY</p>
+          <div className="flex-1 bg-black/40 rounded-2xl border border-white/5 relative overflow-hidden flex items-center justify-center min-h-[350px] shadow-[inset_0_2px_15px_rgba(0,0,0,0.8)]">
+
+            {/* Grid Map Background */}
+            <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'linear-gradient(#22d3ee 1px, transparent 1px), linear-gradient(90deg, #22d3ee 1px, transparent 1px)', backgroundSize: '30px 30px' }}></div>
+
+            {/* Neon Heatmap Visual (Dark Theme Optimized) */}
+            <div className="absolute top-1/4 left-1/3 w-40 h-40 bg-red-500 rounded-full mix-blend-screen filter blur-[60px] opacity-80 animate-pulse"></div>
+            <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-orange-500 rounded-full mix-blend-screen filter blur-[80px] opacity-60"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-32 h-32 bg-purple-500 rounded-full mix-blend-screen filter blur-[50px] opacity-70"></div>
+            <div className="absolute top-1/3 right-1/3 w-20 h-20 bg-yellow-400 rounded-full mix-blend-screen filter blur-[40px] opacity-90 animate-pulse"></div>
+
+            <p className="z-10 text-cyan-400 font-mono text-xs font-bold tracking-[0.3em] border border-cyan-400/30 bg-black/60 backdrop-blur-md px-6 py-3 rounded-lg shadow-[0_0_20px_rgba(34,211,238,0.2)]">GEOSPATIAL_HEATMAP_ACTIVE</p>
           </div>
         </div>
 
         {/* Potholes Per Highway (CSS Bar Chart) */}
-        <div className="bg-gray-800 border border-gray-700 rounded-xl shadow-lg p-5">
-          <h3 className="font-bold text-gray-300 mb-6">Potholes per Highway</h3>
-          <div className="space-y-5">
+        <div className="hackathon-glass rounded-3xl p-8 border border-white/5 shadow-[inset_0_0_20px_rgba(0,0,0,0.5)]">
+          <h3 className="font-black text-white text-lg uppercase tracking-widest mb-8 drop-shadow-md">Affected Highways</h3>
+          <div className="space-y-8">
             {highwayData.map((data, index) => (
               <div key={index}>
-                <div className="flex justify-between text-sm mb-1">
-                  <span className="text-gray-400 font-medium">{data.name}</span>
-                  <span className="text-white font-mono">{data.count}</span>
+                <div className="flex justify-between text-xs font-bold uppercase tracking-widest mb-3">
+                  <span className="text-gray-400">{data.name}</span>
+                  <span className="text-white drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]">{data.count}</span>
                 </div>
-                <div className="w-full bg-gray-900 rounded-full h-2">
-                  <div 
-                    className={`h-2 rounded-full ${index === 0 ? 'bg-red-500' : index === 1 ? 'bg-orange-500' : index === 2 ? 'bg-green-500' : 'bg-blue-500'}`} 
+                <div className="w-full bg-white/5 rounded-full h-3 overflow-hidden shadow-inner border border-white/5">
+                  <div
+                    className={`h-full rounded-full ${index === 0 ? 'bg-gradient-to-r from-red-600 to-red-400 shadow-[0_0_10px_rgba(248,113,113,0.8)]' :
+                        index === 1 ? 'bg-gradient-to-r from-orange-600 to-orange-400 shadow-[0_0_10px_rgba(251,146,60,0.8)]' :
+                          index === 2 ? 'bg-gradient-to-r from-emerald-600 to-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]' :
+                            'bg-gradient-to-r from-blue-600 to-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.8)]'
+                      }`}
                     style={{ width: data.percentage }}
                   ></div>
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* Bottom Section: Risk Zones List */}
-      <div className="bg-gray-800 border border-gray-700 rounded-xl shadow-lg p-5">
-        <h3 className="font-bold text-gray-300 mb-4 flex items-center gap-2">
-          <AlertTriangle size={18} className="text-red-400"/> Accident Risk Zones (High Priority)
-        </h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-gray-400">
-            <thead className="text-xs uppercase bg-gray-900 border-b border-gray-700">
-              <tr>
-                <th className="px-4 py-3 rounded-tl-lg">Zone Segment</th>
-                <th className="px-4 py-3">Density Rating</th>
-                <th className="px-4 py-3">Est. Traffic Impact</th>
-                <th className="px-4 py-3 rounded-tr-lg">Recommended Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b border-gray-700 hover:bg-gray-700/50 transition-colors">
-                <td className="px-4 py-3 font-medium text-gray-200">NH-30 Km 42-45</td>
-                <td className="px-4 py-3 text-red-400 font-bold">CRITICAL (9.4/10)</td>
-                <td className="px-4 py-3">High (Heavy Motor Vehicles)</td>
-                <td className="px-4 py-3 text-blue-400 cursor-pointer hover:underline">Dispatch Emergency Patching</td>
-              </tr>
-              <tr className="border-b border-gray-700 hover:bg-gray-700/50 transition-colors">
-                <td className="px-4 py-3 font-medium text-gray-200">Ring Road 1 - Tatibandh</td>
-                <td className="px-4 py-3 text-orange-400 font-bold">SEVERE (7.8/10)</td>
-                <td className="px-4 py-3">Very High (City Commute)</td>
-                <td className="px-4 py-3 text-blue-400 cursor-pointer hover:underline">Schedule Night Repair</td>
-              </tr>
-              <tr className="hover:bg-gray-700/50 transition-colors">
-                <td className="px-4 py-3 font-medium text-gray-200">NH-53 Durg Bypass</td>
-                <td className="px-4 py-3 text-yellow-400 font-bold">MODERATE (5.2/10)</td>
-                <td className="px-4 py-3">Medium</td>
-                <td className="px-4 py-3 text-blue-400 cursor-pointer hover:underline">Routine Maintenance Queue</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
 
